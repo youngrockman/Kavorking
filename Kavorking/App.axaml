@@ -1,0 +1,34 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kavorking.App"
+             RequestedThemeVariant="Light">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="Times New Roman" />
+        </Style>
+
+         <Style Selector="ComboBox">
+            <Setter Property="FontFamily" Value="Times New Roman" />
+        </Style>
+
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="Times New Roman" />
+        </Style>
+
+        <Style Selector="Button">
+			<Setter Property="FontFamily" Value="Times New Roman"></Setter>
+        </Style>
+
+        <Style Selector="Button">
+			<Setter Property="Background" Value="#FFA07A"></Setter>
+        </Style>
+
+
+    </Application.Styles>
+
+    
+</Application>

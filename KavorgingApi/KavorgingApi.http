@@ -1,0 +1,6 @@
+@KavorgingApi_HostAddress = http://localhost:5157
+
+GET {{KavorgingApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

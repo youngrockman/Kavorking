@@ -1,0 +1,25 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="Kavorking.AddEditBookingWindow"
+        x:CompileBindings="False"
+        Icon="Images/logo.ico"
+        Title="Бронирование">
+
+     <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="10" Width="300">
+        <TextBlock Text="Клиент:" Margin="1"/><ComboBox Name="ClientBox" Margin="1"/>
+        <TextBlock Text="Помещение:" Margin="1"/><ComboBox Name="RoomBox" Margin="1"/>
+        <TextBlock Text="Дата и время:" Margin="1"/>
+        <DatePicker Name="StartBox" Margin="1"/>
+        <TimePicker Name="TimeBox" Margin="1"/>
+        <TextBlock Text="Длительность:" Margin="1"/><TextBox Name="DurationBox" Margin="1"/>
+        <TextBlock Text="Статус:" Margin="1"/><ComboBox Name="StatusBox" Margin="1"/>
+        <TextBlock Text="Доп. услуга:" Margin="1"/><ComboBox Name="ServicesBox" Margin="1" PlaceholderText="Выберите услугу"/>
+        <Button Content="Назад" Margin="2" Click="Back_Click"/>
+        <Button Name="AddBut" Content="Добавить бронирование" Margin="2" Click="Add_Click" IsVisible="False"/>
+        <Button Name="EditBut" Content="Сохранить изменения" Margin="2" Click="Edit_Click" IsVisible="False"/>
+      </StackPanel>
+
+</Window>

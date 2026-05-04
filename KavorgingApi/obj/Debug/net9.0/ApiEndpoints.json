@@ -1,0 +1,67 @@
+[
+  {
+    "ContainingType": "KavorgingApi.Controllers.PasswordController",
+    "Method": "GeneratePassword",
+    "RelativePath": "api/tools/password",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "length",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "includeNumbers",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "includeSymbols",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [],
+    "EndpointName": "generate"
+  },
+  {
+    "ContainingType": "KavorgingApi.Controllers.PasswordController",
+    "Method": "ValidatePassword",
+    "RelativePath": "api/tools/password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "KavorgingApi.Controllers.PasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "EndpointName": "validate"
+  },
+  {
+    "ContainingType": "KavorgingApi.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[KavorgingApi.WeatherForecast, KavorgingApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

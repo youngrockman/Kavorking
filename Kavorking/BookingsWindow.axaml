@@ -1,0 +1,43 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="500"
+        x:Class="Kavorking.BookingsWindow"
+        x:CompileBindings="False"
+        Icon="Images/logo.ico"
+        Title="Работа с бронированиями">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+      <ComboBox Name="StatusBox" PlaceholderText="Статус" Margin="2" Width="130" SelectionChanged="StatusBox_SelectionChanged"/>
+      <ComboBox Name="ClientBox" PlaceholderText="Клиент" Margin="2" Width="200" SelectionChanged="ClientBox_SelectionChanged"/>
+    </StackPanel>
+    
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center">
+      <Button Content="Назад" Margin="2" Click="Back_Click"/>
+      <Button Name="AddBut" Content="Добавить бронирование" Margin="2" Click="Add_Click"/>
+      <Button Name="EditBut" Content="Изменить" Margin="2" Click="Edit_Click"/>
+      <Button Name="DeleteBut" Content="Удалить" Margin="2" Click="Delete_Click"/>
+      <Button Name="ConfirmBut" Content="Подтвердить" Margin="2" Click="Confirm_Click"/>
+      <Button Name="CancelBut" Content="Отменить" Margin="2" Click="Cancel_Click"/>
+    </StackPanel>
+
+    <ListBox Name="BookingsBox" Margin="2" SelectionChanged="BookingsBox_SelectionChanged">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <Border BorderBrush="Black" BorderThickness="1" Margin="1">
+            <DockPanel>
+              <StackPanel Orientation="Vertical" Margin="5">
+                <TextBlock Text="{Binding Client.FullName, StringFormat='Клиент: {0}'}"/>
+                <TextBlock Text="{Binding Room.Name, StringFormat='Помещение: {0}'}"/>
+                <TextBlock Text="{Binding StartTime, StringFormat='Начало: {0:dd.MM.yyyy HH:mm}'}"/>
+                <TextBlock Text="{Binding DurationHours, StringFormat='Длительность: {0} ч.'}"/>
+                <TextBlock Text="{Binding Status.Name, StringFormat='Статус: {0}'}"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</Window>

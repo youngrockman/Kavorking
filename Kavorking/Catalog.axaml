@@ -1,0 +1,69 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Kavorking.Catalog"
+        x:CompileBindings="False"
+        Icon="Images/logo.ico"
+        Title="Каталог">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="5">
+		<Image Name="LogoBox" Margin="2" Height="100" Width="100" HorizontalAlignment="Right"></Image>
+        <TextBlock Name="FullNameBox" Margin="2" HorizontalAlignment="Right"></TextBlock>
+        <TextBlock Name="RoleBox" Margin="2" HorizontalAlignment="Right"></TextBlock>
+        <TextBox Name="SearchBox" Watermark="Поиск" Margin="3"  HorizontalAlignment="Left"  Width="200"   VerticalAlignment="Center" TextWrapping="Wrap" KeyUp="SearchBox_KeyUp"></TextBox>
+        <ComboBox VerticalAlignment="Center" Name="CapBox" Margin="2" HorizontalAlignment="Left" Width="150" PlaceholderText="По вместимости" SelectionChanged="CapBox_SelectionChanged">
+            <ComboBoxItem>По возрастанию</ComboBoxItem>
+            <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+        <ComboBox VerticalAlignment="Center" Name="HourCostBox" Margin="2" HorizontalAlignment="Left" Width="160" PlaceholderText="По стоимости часа" SelectionChanged="HourCostBox_SelectionChanged">
+            <ComboBoxItem>По возрастанию</ComboBoxItem>
+            <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+        <ComboBox Margin="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="160" Name="TypeBox" PlaceholderText="По типу помещения" SelectionChanged="TypeBox_SelectionChanged"></ComboBox>
+        <ComboBox Margin="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="160" Name="InstrBox" PlaceholderText="По типу оснащения" SelectionChanged="InstrBox_SelectionChanged"></ComboBox>
+         <ComboBox Margin="2" VerticalAlignment="Center" HorizontalAlignment="Left" Width="160" Name="PriceRangeBox" PlaceholderText="По диапазону цен" SelectionChanged="PriceRangeBox_SelectionChanged">
+            <ComboBoxItem>0–700</ComboBoxItem>
+            <ComboBoxItem>700–2000</ComboBoxItem>
+            <ComboBoxItem>2000+</ComboBoxItem>
+        </ComboBox>
+    </StackPanel>
+      <StackPanel DockPanel.Dock="Bottom" HorizontalAlignment="Center" Orientation="Horizontal">
+          <Button Margin="2" Content="Выйти" Click="Exit_Click"></Button>
+          <Button Margin="2" Content="Добавить помещение" Name="Add_But" Click="Add_Click"></Button>
+          <Button Margin="2" Content="Бронирования" Name="Book_But" Click="Booking_Click"></Button>
+      </StackPanel>
+
+      <ListBox Name="RoomsBox" SelectionChanged="RoomsBox_SelectionChanged" Margin="2">
+        <ListBox.ItemTemplate>
+            <DataTemplate>
+				<Border BorderBrush="Black" BorderThickness="1">
+                    <DockPanel>
+						<Image Source="{Binding ParseImage}" Height="300" Width="400" Margin="10" DockPanel.Dock="Left"></Image>
+
+                        <StackPanel Background="{Binding Background}" Orientation="Vertical" HorizontalAlignment="Center" Margin="10">
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Name,StringFormat='Название:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Type.Name,StringFormat='Тип комнаты:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Capacity,StringFormat='Вместимость:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding HourlyCost,StringFormat='Оплата в час:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding MinBookingHours,StringFormat='Минимальное время бронирования:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Discount,StringFormat='Скидка:{0}'}"></TextBlock>
+                            <TextBlock Margin="2" HorizontalAlignment="Left" Text="{Binding Popular}"></TextBlock>
+
+                            <TextBlock Margin="5,10,2,2" FontWeight="Bold" Text="Оснащение:"></TextBlock>
+                                <ListBox Name="AmenitiesList" ItemsSource="{Binding Amenities}" MaxHeight="50">
+                                  <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                      <TextBlock Text="{Binding Name}" Margin="2"></TextBlock>
+                                    </DataTemplate>
+                                  </ListBox.ItemTemplate>
+                                </ListBox>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+  </DockPanel>
+</Window>
